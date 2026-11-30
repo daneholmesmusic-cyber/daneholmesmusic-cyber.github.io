@@ -9,7 +9,7 @@
 <meta name="description" content="Dane Holmes, music producer. Records with Okkah, EJ Michels, Foreign Figures and Faith Marie, music for Lotimus, and the side project hum.84.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Unbounded:wght@300;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Outfit:wght@200;300;400&display=swap">
 <style>
 /* Layout: one quiet scrolling page (name, about, worked-with, credits, contact) like a single-sheet producer bio; hum.84 is its own low-light room behind a tab. */
 :root{
@@ -17,8 +17,9 @@
   --display:"Big Shoulders Display", "Arial Narrow", sans-serif;
   --body:"IBM Plex Sans", system-ui, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, monospace;
-  --hum-bg:#15111B; --hum-fg:#EFE6F2; --hum-muted:#A497AE; --hum-accent:#E08AC0; --hum-glow:rgba(224,138,192,.18);
-  --hum-face:"Unbounded", system-ui, sans-serif;
+  /* hum.84 = the "redo" cover: grainy daylight sky, white cumulus, thin lowercase type */
+  --hum-sky:#4C6B9C; --hum-sky-2:#6F8DB6; --hum-haze:#A9BBCC; --hum-cloud:#F3F5F6; --hum-fg:#FFFFFF; --hum-muted:rgba(255,255,255,.78); --hum-accent:#FFFFFF; --hum-bg:#4C6B9C;
+  --hum-face:"Outfit", "Helvetica Neue", system-ui, sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#0F1516; --ink:#E4ECEB; --muted:#8FA1A3; --rule:#263335; --accent:#4FC1B8; --chip:#182224; color-scheme:dark}}
@@ -28,7 +29,8 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;transition:background .3s}
-body.is-hum{background:var(--hum-bg);color:var(--hum-fg)}
+body.is-hum{background:linear-gradient(180deg,var(--hum-sky) 0%,var(--hum-sky-2) 55%,var(--hum-haze) 100%),var(--hum-sky);min-height:100vh;color:var(--hum-fg)}
+body.is-hum::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -45,9 +47,10 @@ nav a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform
 nav a:hover{color:var(--ink)}
 nav a.hum-link{border:1px solid var(--rule);margin-left:6px}
 nav a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-body.is-hum nav a{color:var(--hum-muted);border-color:rgba(239,230,242,.2)}
+body.is-hum nav a{color:var(--hum-muted);border-color:rgba(255,255,255,.35)}
+body.is-hum .mark{color:var(--hum-fg)}
 body.is-hum nav a:hover{color:var(--hum-fg)}
-body.is-hum nav a[aria-current="page"]{background:var(--hum-accent);color:var(--hum-bg);border-color:var(--hum-accent)}
+body.is-hum nav a[aria-current="page"]{background:var(--hum-cloud);color:var(--hum-sky);border-color:var(--hum-cloud)}
 
 /* hero */
 .hero{padding-block:56px 64px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
@@ -85,6 +88,28 @@ body.is-hum nav a[aria-current="page"]{background:var(--hum-accent);color:var(--
 .tracks a:hover .t,.tracks a:hover .go{color:var(--accent)}
 .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--chip);color:var(--muted);padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
 
+/* credits: cover grid */
+.credits{grid-template-columns:1fr}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:32px 20px}
+.rel{min-width:0;display:grid;gap:6px;align-content:start}
+.rel-link{display:grid;gap:6px;text-decoration:none}
+.cover-art{position:relative;display:block;aspect-ratio:1;max-width:100%;overflow:hidden;border-radius:2px;background:var(--chip)}
+.cover-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .35s ease,transform .5s ease}
+.rel-link:hover .cover-art img,.rel-link:focus-visible .cover-art img{filter:none;transform:scale(1.03)}
+@media (hover:none){.cover-art img{filter:none}}
+@media (prefers-reduced-motion:reduce){.cover-art img{transition:none}}
+.cover-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:repeating-linear-gradient(135deg,var(--chip) 0 8px,var(--paper) 8px 16px)}
+.cover-fallback b{font-family:var(--display);font-weight:800;font-size:26px;line-height:.95;text-transform:uppercase;text-wrap:balance}
+.cover-fallback small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rel-artist{font-weight:500;line-height:1.3;margin-top:6px;overflow-wrap:anywhere}
+.rel-title{color:var(--muted);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.rel-link:hover .rel-artist{color:var(--accent)}
+.rel-meta{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.rel-tracks{list-style:none;margin:2px 0 0;padding:0;font-size:14px;color:var(--muted);display:grid;gap:2px}
+.rel-tracks a{text-decoration:none}
+.rel-tracks a:hover{color:var(--accent);text-decoration:underline}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
+
 /* contact */
 .contact h2{font-family:var(--display);font-weight:800;font-size:clamp(44px,8vw,80px);line-height:.9;margin:0 0 20px;text-transform:uppercase}
 .links{display:flex;gap:10px;flex-wrap:wrap}
@@ -98,30 +123,23 @@ button.pill{background:transparent;color:inherit;font:inherit;font-family:var(--
 
 footer{padding-block:28px 40px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:20px}
-body.is-hum footer .wrap{border-color:rgba(239,230,242,.14)}
+body.is-hum footer .wrap{border-color:rgba(255,255,255,.3)}
 body.is-hum footer .label{color:var(--hum-muted)}
 
 /* hum.84 */
-.hum{padding-block:56px 40px;display:grid;gap:40px;position:relative}
-.hum::before{content:"";position:absolute;inset:0 -10% auto;height:420px;background:radial-gradient(60% 60% at 30% 30%,var(--hum-glow),transparent 70%);pointer-events:none}
-.hum-mark{font-family:var(--hum-face);font-weight:300;font-size:clamp(72px,17vw,190px);line-height:.9;letter-spacing:-.04em;margin:0;position:relative}
-.hum-mark b{font-weight:600;color:var(--hum-accent)}
-.wave{display:flex;gap:3px;align-items:center;height:56px;position:relative;overflow:hidden}
-.wave i{display:block;flex:0 0 4px;border-radius:2px;background:var(--hum-accent);opacity:.75;animation:hum 1.6s ease-in-out infinite alternate}
-@keyframes hum{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-@media (prefers-reduced-motion:reduce){.wave i{animation:none}}
-.release{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;position:relative}
-.hum-photo{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 45%;border-radius:4px;position:relative;opacity:.9}
-.cover{aspect-ratio:1;max-width:100%;border-radius:6px;background:linear-gradient(145deg,#2A1F35,#4A2B46 55%,#E08AC0);display:flex;flex-direction:column;justify-content:space-between;padding:16px;font-family:var(--hum-face);color:#fff}
-.cover small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-.cover strong{font-size:34px;font-weight:600;letter-spacing:-.02em}
-.release h2{font-family:var(--hum-face);font-weight:600;font-size:clamp(34px,5vw,52px);margin:6px 0 10px;letter-spacing:-.03em}
-.release p{margin:0 0 20px;color:var(--hum-muted);max-width:52ch}
-.hum .label{color:var(--hum-muted)}
+.hum{padding-block:48px 56px;display:grid;gap:40px;position:relative;font-family:var(--hum-face)}
+.hum-mark{font-family:var(--hum-face);font-weight:200;font-size:clamp(76px,17vw,200px);line-height:.9;letter-spacing:-.035em;margin:0;text-transform:lowercase;color:var(--hum-cloud)}
+.release{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:end}
+.cover-img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;box-shadow:0 30px 60px -30px rgba(20,40,80,.55)}
+.hum .label{font-family:var(--hum-face);font-size:14px;letter-spacing:.02em;text-transform:lowercase;color:var(--hum-muted)}
+.release h2{font-family:var(--hum-face);font-weight:300;font-size:clamp(56px,9vw,112px);line-height:.95;margin:8px 0 18px;letter-spacing:-.03em;text-transform:lowercase}
+.release p{margin:0 0 28px;color:var(--hum-muted);max-width:42ch;font-size:17px;font-weight:300}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:11px 16px;border-radius:999px;border:1px solid rgba(239,230,242,.25)}
-.btn.primary{background:var(--hum-accent);color:var(--hum-bg);border-color:var(--hum-accent)}
-.btn:hover{border-color:var(--hum-accent)}
+.btn{font-family:var(--hum-face);font-size:15px;font-weight:400;letter-spacing:.01em;text-transform:lowercase;text-decoration:none;padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.6);color:var(--hum-fg);transition:background .2s,color .2s}
+.btn.primary{background:var(--hum-cloud);color:var(--hum-sky);border-color:var(--hum-cloud)}
+.btn:hover{background:var(--hum-cloud);color:var(--hum-sky)}
+.btn.primary:hover{background:transparent;color:var(--hum-fg)}
+.drift{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent)}
 
 @media (max-width:700px){
   .hero{grid-template-columns:1fr;padding-block:40px 48px}
@@ -129,7 +147,6 @@ body.is-hum footer .label{color:var(--hum-muted)}
   .room{grid-template-columns:repeat(2,minmax(0,1fr))}
   .block{grid-template-columns:1fr;padding-block:40px}
   .release{grid-template-columns:1fr}
-  .cover{max-width:280px}
   nav a.hum-link{margin-left:0}
 }
 </style>
@@ -184,61 +201,115 @@ body.is-hum footer .label{color:var(--hum-muted)}
       </div>
     </section>
 
-    <section id="credits" class="block">
+    <section id="credits" class="block credits">
       <span class="label">Credits</span>
-      <div>
-        <div class="artist">
-          <h3>Okkah <span class="label">Full catalog</span></h3>
-          <ul class="tracks">
-            <li><a href="https://open.spotify.com/artist/02lsHVg2UnaK0dAtE3udMg" target="_blank" rel="noopener"><span class="no">ALL</span><span class="t">Every Okkah release<span class="tag">Catalog</span></span><span class="go">Spotify ↗</span></a></li>
-          </ul>
-        </div>
-
-        <div class="artist">
-          <h3>EJ Michels <span class="label">Singles + album</span></h3>
-          <ul class="tracks">
-            <li><a href="https://open.spotify.com/album/2um1Vzbs0qiLhtytbFI45J" target="_blank" rel="noopener"><span class="no">LP</span><span class="t">Michigan Avenue<span class="tag">Album</span></span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/62cGhkXwHGU8GkXCxRC4VL" target="_blank" rel="noopener"><span class="no">01</span><span class="t">June</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/7kvCrTenSxIAIspP07DvKX" target="_blank" rel="noopener"><span class="no">02</span><span class="t">Fuel for My Body</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/1nFHipKUtqh3c6prSp7GrW" target="_blank" rel="noopener"><span class="no">03</span><span class="t">Strange World</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/4jxhYS3UGDlN6OaCX6tLFc" target="_blank" rel="noopener"><span class="no">04</span><span class="t">Billionaire</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/3MnxEePNfbVEXXi9Uzbh7y" target="_blank" rel="noopener"><span class="no">05</span><span class="t">Changes</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/1BURTVWRQXTiY6XY7QHZXP" target="_blank" rel="noopener"><span class="no">06</span><span class="t">Sonder</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/5aXCKFUUBECYYAPuEn5DdN" target="_blank" rel="noopener"><span class="no">07</span><span class="t">The Ugliest<small>Slowave Remix</small></span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/7lK7Y8gzYUQhxUhJz4ifPe" target="_blank" rel="noopener"><span class="no">08</span><span class="t">If It's a Sin to Love You</span><span class="go">Spotify ↗</span></a></li>
-          </ul>
-        </div>
-
-        <div class="artist">
-          <h3>Foreign Figures <span class="label">6 tracks</span></h3>
-          <ul class="tracks">
-            <li><a href="https://open.spotify.com/track/0iCxluZpaWzhZuLeDDfOz8" target="_blank" rel="noopener"><span class="no">01</span><span class="t">The Fever</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/2OCA4JgIosGxYe9jlzApzm" target="_blank" rel="noopener"><span class="no">02</span><span class="t">King</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/2Y04BlBqQTRaCVDbxXr6Bh" target="_blank" rel="noopener"><span class="no">03</span><span class="t">Cold War</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/0FELpFMhXuBNDV2BET2X9u" target="_blank" rel="noopener"><span class="no">04</span><span class="t">Jank.</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/3is9gcCcaStn4ELWsp6r9e" target="_blank" rel="noopener"><span class="no">05</span><span class="t">Nothing</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/1WHi4Myxz0UC1rKiuaoOXN" target="_blank" rel="noopener"><span class="no">06</span><span class="t">Give Me Some More</span><span class="go">Spotify ↗</span></a></li>
-          </ul>
-        </div>
-
-        <div class="artist">
-          <h3>Faith Marie <span class="label">5 tracks</span></h3>
-          <ul class="tracks">
-            <li><a href="https://open.spotify.com/track/3scdUWHN8IN7IMm3yWIHii" target="_blank" rel="noopener"><span class="no">01</span><span class="t">More Than I Am</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/2LRQjB7vSKXLooDWxRi569" target="_blank" rel="noopener"><span class="no">02</span><span class="t">Alleyways</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/51DTKJyHw7UCwEWYK12Phm" target="_blank" rel="noopener"><span class="no">03</span><span class="t">Rock Bottom</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/1TP81cfDdiSec4y3UlckHc" target="_blank" rel="noopener"><span class="no">04</span><span class="t">Motivate Me</span><span class="go">Spotify ↗</span></a></li>
-            <li><a href="https://open.spotify.com/track/5rf4A09Q60eRuhTYISg57e" target="_blank" rel="noopener"><span class="no">05</span><span class="t">I Still Rise</span><span class="go">Spotify ↗</span></a></li>
-          </ul>
-        </div>
-
-        <div class="artist">
-          <h3>Lotimus <span class="label">Meditation app</span></h3>
-          <ul class="tracks">
-            <li><a href="https://www.lotimus.com" target="_blank" rel="noopener"><span class="no">ALL</span><span class="t">Music for every Lotimus journey<span class="tag">Score</span></span><span class="go">Site ↗</span></a></li>
-          </ul>
-        </div>
-      </div>
+      <ul class="grid">
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/artist/02lsHVg2UnaK0dAtE3udMg" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Okkah</b><small>Full catalog</small></span><img src="https://i.scdn.co/image/ab6761610000e5eba71c923d4ca48e4352560225" alt="Okkah" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Okkah</span>
+            <span class="rel-title">Full catalog</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/album/2um1Vzbs0qiLhtytbFI45J" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Michigan Avenue</b><small>EJ Michels</small></span><img src="https://i.scdn.co/image/ab67616d0000b2737af70b3cdfc50ac15550ba56" alt="Cover art for Michigan Avenue" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">EJ Michels</span>
+            <span class="rel-title">Michigan Avenue</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/1nFHipKUtqh3c6prSp7GrW" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Strange World</b><small>EJ Michels</small></span><img src="https://i.scdn.co/image/ab67616d0000b273a25cd25798f7d76b207770ed" alt="Cover art for Strange World" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">EJ Michels</span>
+            <span class="rel-title">Strange World</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/7kvCrTenSxIAIspP07DvKX" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Fuel for My Body</b><small>EJ Michels</small></span><img src="https://i.scdn.co/image/ab67616d0000b273e9dab5a2c870d187fcddc42b" alt="Cover art for Fuel for My Body" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">EJ Michels, Lioraa&#x27;</span>
+            <span class="rel-title">Fuel for My Body</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/1BURTVWRQXTiY6XY7QHZXP" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Sonder</b><small>EJ Michels</small></span><img src="https://i.scdn.co/image/ab67616d0000b27357131f1c7dcbf3233a6cc667" alt="Cover art for Sonder" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">EJ Michels</span>
+            <span class="rel-title">Sonder</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/5aXCKFUUBECYYAPuEn5DdN" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>The Ugliest (Slowave Remix)</b><small>EJ Michels</small></span><img src="https://i.scdn.co/image/ab67616d0000b2737e24df9006adc822c3d2d0bc" alt="Cover art for The Ugliest (Slowave Remix)" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">EJ Michels, slowave</span>
+            <span class="rel-title">The Ugliest (Slowave Remix)</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/7lK7Y8gzYUQhxUhJz4ifPe" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>If It&#x27;s a Sin to Love You</b><small>EJ Michels</small></span><img src="https://i.scdn.co/image/ab67616d0000b27321c5708b05564cb56d3e6f1a" alt="Cover art for If It&#x27;s a Sin to Love You" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">EJ Michels</span>
+            <span class="rel-title">If It&#x27;s a Sin to Love You</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/0iCxluZpaWzhZuLeDDfOz8" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Overzealous</b><small>Foreign Figures</small></span><img src="https://i.scdn.co/image/ab67616d0000b2733113dbab472b8f18954ebeb0" alt="Cover art for Overzealous" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Foreign Figures</span>
+            <span class="rel-title">Overzealous</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/2OCA4JgIosGxYe9jlzApzm" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Everything Is Never As It Seems</b><small>Foreign Figures</small></span><img src="https://i.scdn.co/image/ab67616d0000b2731a7e025414dfc6e2b806cc51" alt="Cover art for Everything Is Never As It Seems" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Foreign Figures</span>
+            <span class="rel-title">Everything Is Never As It Seems</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/3scdUWHN8IN7IMm3yWIHii" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>More Than I Am</b><small>Faith Marie</small></span><img src="https://i.scdn.co/image/ab67616d0000b2739adde0e2ecd067e2ec4b184d" alt="Cover art for More Than I Am" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Faith Marie, UUin</span>
+            <span class="rel-title">More Than I Am</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/2LRQjB7vSKXLooDWxRi569" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Alleyways</b><small>Faith Marie</small></span><img src="https://i.scdn.co/image/ab67616d0000b27364d9d40fe32856af208fd17a" alt="Cover art for Alleyways" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Faith Marie, UUin</span>
+            <span class="rel-title">Alleyways</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/51DTKJyHw7UCwEWYK12Phm" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Rock Bottom</b><small>Faith Marie</small></span><img src="images/rock-bottom.jpg" alt="Cover art for Rock Bottom" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Faith Marie, UUin</span>
+            <span class="rel-title">Rock Bottom</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/1TP81cfDdiSec4y3UlckHc" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Motivate Me</b><small>Faith Marie</small></span><img src="https://i.scdn.co/image/ab67616d0000b273177b7257d7e6ac3df49b5052" alt="Cover art for Motivate Me" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Faith Marie, UUin</span>
+            <span class="rel-title">Motivate Me</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://open.spotify.com/track/5rf4A09Q60eRuhTYISg57e" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>I Still Rise</b><small>Faith Marie</small></span><img src="https://i.scdn.co/image/ab67616d0000b2737a985792451f83c77ba30d42" alt="Cover art for I Still Rise" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Faith Marie, UUin</span>
+            <span class="rel-title">I Still Rise</span>
+          </a>
+        </li>
+        <li class="rel">
+          <a class="rel-link" href="https://www.lotimus.com" target="_blank" rel="noopener">
+            <span class="cover-art"><span class="cover-fallback"><b>Guided journeys</b><small>Lotimus</small></span><img src="images/lotimus.jpg" alt="Lotimus logo" width="640" height="640" loading="lazy" onerror="this.remove()"></span>
+            <span class="rel-artist">Lotimus</span>
+            <span class="rel-title">Music for every guided journey</span>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section id="contact" class="block contact">
@@ -256,18 +327,17 @@ body.is-hum footer .label{color:var(--hum-muted)}
 
   <div id="view-hum-84" class="wrap" hidden>
     <div class="hum">
-      <h1 class="hum-mark">hum<b>.</b>84</h1>
-      <div class="wave" aria-hidden="true" id="wave"></div>
-      <img class="hum-photo" src="images/hum.jpg" alt="A lit control room seen through a dark studio window" width="933" height="1400" loading="lazy">
+      <h1 class="hum-mark">hum.84</h1>
+      <div class="drift" aria-hidden="true"></div>
       <div class="release">
-        <div class="cover"><small>hum.84 · single</small><strong>redo</strong></div>
+        <a href="https://open.spotify.com/track/2RuZkzRbtUP1aLmtpTcck9" target="_blank" rel="noopener"><img class="cover-img" src="images/redo.jpg" alt="redo cover art: white cumulus clouds against a blue sky" width="1200" height="1200" loading="lazy"></a>
         <div>
-          <span class="label">First single · Out now</span>
+          <span class="label">first single · out now</span>
           <h2>redo</h2>
           <p>hum.84 is the solo project of Dane Holmes. The first single, "redo," is out now on all streaming platforms.</p>
           <div class="btns">
-            <a class="btn primary" href="https://open.spotify.com/track/2RuZkzRbtUP1aLmtpTcck9" target="_blank" rel="noopener">Listen on Spotify ↗</a>
-            <a class="btn" href="https://music.apple.com/us/album/redo-single/6825330098" target="_blank" rel="noopener">Apple Music ↗</a>
+            <a class="btn primary" href="https://open.spotify.com/track/2RuZkzRbtUP1aLmtpTcck9" target="_blank" rel="noopener">listen on spotify</a>
+            <a class="btn" href="https://music.apple.com/us/album/redo-single/6825330098" target="_blank" rel="noopener">apple music</a>
           </div>
         </div>
       </div>
@@ -284,8 +354,6 @@ body.is-hum footer .label{color:var(--hum-muted)}
 
 <script>
 (function(){
-  var wave=document.getElementById('wave');
-  for(var i=0;i<72;i++){var b=document.createElement('i');var h=20+Math.round(80*Math.abs(Math.sin(i*0.55)*Math.cos(i*0.13)));b.style.height=h+'%';b.style.animationDelay=(i*-0.07)+'s';wave.appendChild(b);}
   var lastView=null;
   function show(){
     var hash=location.hash.replace('#','');
